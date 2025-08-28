@@ -1,0 +1,58 @@
+import java.util.Scanner;
+public class Main {
+    static Scanner scanner=new Scanner(System.in);
+    public static void main(String[] args){
+        double Balance=400000;
+        boolean isContinue=true;
+        int choice;
+        while(isContinue){
+            System.out.println("*****************");
+            System.out.println("BANKING PROGRAM");
+            System.out.println("*****************");
+            System.out.println("1:Show Balance");
+            System.out.println("2:Deposit");
+            System.out.println("3:Withdraw");
+            System.out.println("4:Exit");
+            System.out.println("*****************");
+            System.out.print("Enter your choice:");
+            choice=scanner.nextInt();
+            switch(choice){
+                case 1->ShowBalance(Balance);
+                case 2->Balance+=Depo();
+                case 3->Balance-=WithDraw(Balance);
+                case 4->isContinue=false;
+            }
+            System.out.println("*****************");
+            System.out.println("THANK YOU FOR USING");
+        }
+    }
+    static void ShowBalance(double Balance){
+        System.out.println("Your balance is $"+Balance);
+    }
+    static double Depo(){
+        double deposit;
+        System.out.print("Enter amount you want to deposit:");
+        deposit=scanner.nextDouble();
+        if(deposit<0){
+            System.out.println("Not a valid amount");
+            return 0;
+        }
+        return deposit;
+    }
+    static double WithDraw(double Balance){
+        double withdraw;
+        System.out.print("Enter amount you want to withdraw:");
+        withdraw=scanner.nextDouble();
+        if(withdraw>Balance){
+            System.out.println("Invalid amount");
+            return 0;
+        }
+        else if(withdraw<0){
+            System.out.println("Invalid amount");
+            return 0;
+        }
+        else{
+            return withdraw;
+        }
+    }
+}
